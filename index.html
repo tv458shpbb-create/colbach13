@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Cultura de Paz | Colegio de Bachilleres 13</title>
+    <style>
+        :root {
+            --azul-principal: #1B1BB3;
+            --celeste-suave: #D9F4F6;
+            --blanco: #FFFFFF;
+            --gris-claro: #F2F2F2;
+            --verde-suave: #7CC576;
+            --gris-oscuro: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--celeste-suave);
+            color: var(--gris-oscuro);
+            line-height: 1.6;
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: var(--azul-principal);
+            color: var(--blanco);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .menu a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .menu a:hover, .menu a.active {
+            color: var(--verde-suave);
+        }
+
+        /* Hero Section (12 columnas) */
+        .hero {
+            background: linear-gradient(rgba(27, 27, 179, 0.7), rgba(27, 27, 179, 0.7)), url('https://picsum.photos/1200/500') no-repeat center center/cover;
+            color: var(--blanco);
+            text-align: center;
+            padding: 6rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-participar {
+            display: inline-block;
+            background-color: var(--verde-suave);
+            color: var(--gris-oscuro);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-participar:hover {
+            transform: scale(1.05);
+            background-color: #69b363;
+        }
+
+        /* Contenedor General */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--azul-principal);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        /* Valores (Grid de 4 columnas) */
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .valor-card {
+            background-color: var(--blanco);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .valor-card h3 {
+            color: var(--azul-principal);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Actividades Destacadas (Grid de 4 columnas) */
+        .actividades-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .actividad-card {
+            background-color: var(--gris-claro);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .actividad-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .actividad-info {
+            padding: 1.5rem;
+            background-color: var(--blanco);
+        }
+
+        .actividad-info h4 {
+            color: var(--azul-principal);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer (3 columnas) */
+        footer {
+            background-color: var(--azul-principal);
+            color: var(--blanco);
+            padding: 3rem 1rem 1rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 2rem;
+        }
+
+        .footer-col h5 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--verde-suave);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 900px) {
+            .valores-grid, .actividades-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .valores-grid, .actividades-grid {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo"><img src="Logo-PL13.png">Colbach 13 — Paz><right><img src="patito.gif" width="300" height="300"></div>
+            <ul class="menu">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="cultura.html">Cultura</a></li>
+                <li><a href="comunidad.html">Comunidad</a></li>
+                <li><a href="#">Actividades</a></li>
+                <li><a href="#">Recursos</a></li>
+                <li><a href="#">Apoyo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>“Construyendo una Cultura de Paz”</h1>
+        <a href="#contacto" class="btn-participar">Botón Participar</a>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Valores Principales</h2>
+        <div class="valores-grid">
+            <div class="valor-card">
+                <h3>Respeto</h3>
+                <p>Reconocimiento del valor propio y de los demás.</p>
+            </div>
+            <div class="valor-card">
+                <h3>Inclusión</h3>
+                <p>Todos formamos parte del Colegio de Bachilleres.</p>
+            </div>
+            <div class="valor-card">
+                <h3>Empatía</h3>
+                <p>Comprender y apoyar las realidades de nuestra comunidad.</p>
+            </div>
+            <div class="valor-card">
+                <h3>Participación</h3>
+                <p>Tu voz es clave para la resolución de conflictos.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Actividades Destacadas</h2>
+        <div class="actividades-grid">
+            <div class="actividad-card">
+                <img src="https://picsum.photos/300/200?random=1" alt="Taller">
+                <div class="actividad-info">
+                    <h4>Talleres de Mediación</h4>
+                    <p>Aprende técnicas para resolver malentendidos pacíficamente.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <img src="https://picsum.photos/300/200?random=2" alt="Foro">
+                <div class="actividad-info">
+                    <h4>Foros de Expresión</h4>
+                    <p>Espacios seguros de diálogo abierto sobre convivencia.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <img src="https://picsum.photos/300/200?random=3" alt="Deporte">
+                <div class="actividad-info">
+                    <h4>Torneos Fraternales</h4>
+                    <p>Fomentando el trabajo en equipo y el compañerismo.</p>
+                </div>
+            </div>
+            <div class="actividad-card">
+                <img src="https://picsum.photos/300/200?random=4" alt="Arte">
+                <div class="actividad-info">
+                    <h4>Murales Colectivos</h4>
+                    <p>Expresión artística enfocada en valores escolares.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h5>Contacto</h5>
+                <p>Colegio de Bachilleres Plantel 13</p>
+                <p>Email: contacto@colbach13.edu.mx</p>
+            </div>
+            <div class="footer-col">
+                <h5>Enlaces Rápidos</h5>
+                <p>Reglamento Escolar</p>
+                <p>Línea de Apoyo</p>
+            </div>
+            <div class="footer-col">
+                <h5>Nuestra Misión</h5>
+                <p>Promover entornos libres de violencia orientados al crecimiento académico y humano.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Colegio de Bachilleres 13. Cultura de Paz. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
